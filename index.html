@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATSmoke</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#000;
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* 🔞 AGE GATE */
+#ageGate{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+}
+#ageGate button{
+  margin:10px;
+  padding:15px 30px;
+  border:none;
+  border-radius:14px;
+  font-size:18px;
+  cursor:pointer;
+}
+.ok{background:#00e676;color:#000}
+.no{background:#ff1744;color:#fff}
+
+/* 🐍 LOGO ANIMÉ */
+.logo-container{
+  display:flex;
+  justify-content:center;
+  margin-bottom:20px;
+}
+.logo-animated{
+  width:130px;
+  animation: float 4s ease-in-out infinite, glow 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+  100%{transform:translateY(0)}
+}
+@keyframes glow{
+  0%{filter:drop-shadow(0 0 15px rgba(0,255,180,0.4))}
+  50%{filter:drop-shadow(0 0 40px rgba(255,60,172,0.9))}
+  100%{filter:drop-shadow(0 0 15px rgba(0,255,180,0.4))}
+}
+
+/* HERO */
+.hero{padding:50px 20px}
+.hero h1{
+  font-size:48px;
+  background:linear-gradient(90deg,#ff3cac,#784ba0,#2b86c5);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{color:#ccc}
+.badge{color:#00e676;margin-top:10px}
+
+/* PRODUITS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:20px;
+  padding:20px;
+}
+.card{
+  background:#111;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 0 25px rgba(255,255,255,0.05);
+}
+.card img{
+  width:100%;
+  border-radius:12px;
+}
+.card h3{margin:10px 0}
+.price{font-size:22px;font-weight:bold}
+.add{
+  margin-top:10px;
+  padding:10px;
+  border:none;
+  border-radius:12px;
+  background:#ff3cac;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* PANIER */
+#cart{
+  background:#080808;
+  padding:20px;
+}
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:8px 0;
+}
+.cart-item button{
+  margin-left:5px;
+}
+.total{font-size:20px;margin-top:10px}
+
+/* CONTACT */
+.contact{
+  background:#0a0a0a;
+  margin:20px;
+  padding:20px;
+  border-radius:20px;
+}
+.contact a{
+  display:block;
+  margin:10px;
+  padding:15px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.call{background:#00e676;color:#000}
+.sms{background:#7c4dff;color:#fff}
+
+/* 💨 EFFET SOUFFLE */
+.puff{
+  position:fixed;
+  width:12px;
+  height:12px;
+  background:radial-gradient(circle,rgba(255,255,255,0.9),rgba(255,255,255,0));
+  border-radius:50%;
+  pointer-events:none;
+  animation:puff 0.8s ease-out forwards;
+  z-index:9999;
+}
+@keyframes puff{
+  from{transform:scale(1);opacity:1}
+  to{transform:scale(6);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔞 AGE -->
+<div id="ageGate">
+  <h2>🔞 Vérification d’âge</h2>
+  <p>Site réservé aux +18 ans</p>
+  <button class="ok" onclick="enter()">J’ai plus de 18 ans</button>
+  <button class="no" onclick="exit()">J’ai moins de 18 ans</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="logo-container">
+    <img src="serpent.png" class="logo-animated" alt="Logo ATSmoke">
+  </div>
+  <h1>ATSmoke</h1>
+  <p>Des puffs premium aux saveurs explosives</p>
+  <div class="badge">🚚 Livraison 48–72h</div>
+</section>
+
+<!-- PRODUITS -->
+<section class="products" id="products"></section>
+
+<!-- PANIER -->
+<section id="cart">
+  <h2>🛒 Panier</h2>
+  <div id="cartItems">Panier vide</div>
+  <div class="total" id="total"></div>
+  <button class="add" onclick="checkout()">Commander</button>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <h2>📞 Achats en gros</h2>
+  <p>Contactez-nous directement</p>
+  <a class="call" href="tel:0786805047">Appeler</a>
+  <a class="sms" href="sms:0786805047">Envoyer un SMS</a>
+</section>
+
+<script>
+/* AGE */
+function enter(){document.getElementById("ageGate").style.display="none";}
+function exit(){alert("Accès interdit aux mineurs");}
+
+/* PRODUITS */
+const products=[
+ {name:"ATSmoke Strawberry",price:9.5,img:"strawberry.png"},
+ {name:"ATSmoke Menthe",price:9.5,img:"menthe.png"},
+ {name:"ATSmoke Vanille",price:9.5,img:"vanille.png"},
+ {name:"ATSmoke Chocolat",price:9.5,img:"chocolat.png"}
+];
+let cart={};
+
+const prod=document.getElementById("products");
+products.forEach(p=>{
+  prod.innerHTML+=`
+  <div class="card">
+    <img src="${p.img}">
+    <h3>${p.name}</h3>
+    <div class="price">9,50€</div>
+    <div>20mg</div>
+    <button class="add" onclick="add('${p.name}')">Ajouter</button>
+  </div>`;
+});
+
+function add(name){
+  cart[name]=(cart[name]||0)+1;
+  render();
+}
+function change(name,d){
+  cart[name]+=d;
+  if(cart[name]<=0) delete cart[name];
+  render();
+}
+function removeItem(name){
+  delete cart[name];
+  render();
+}
+
+function render(){
+  let html="",sub=0;
+  for(let k in cart){
+    sub+=cart[k]*9.5;
+    html+=`
+    <div class="cart-item">
+      ${k} x${cart[k]}
+      <span>
+        <button onclick="change('${k}',1)">+</button>
+        <button onclick="change('${k}',-1)">-</button>
+        <button onclick="removeItem('${k}')">❌</button>
+      </span>
+    </div>`;
+  }
+  let ship=sub>=20?0:3.5;
+  document.getElementById("cartItems").innerHTML=html||"Panier vide";
+  document.getElementById("total").innerHTML=
+    `Sous-total: ${sub.toFixed(2)}€<br>
+     Livraison: ${ship.toFixed(2)}€<br>
+     <b>Total: ${(sub+ship).toFixed(2)}€</b>`;
+}
+
+function checkout(){
+  let msg="Commande ATSmoke:%0A";
+  let sub=0;
+  for(let k in cart){
+    msg+=`${k} x${cart[k]}%0A`;
+    sub+=cart[k]*9.5;
+  }
+  let ship=sub>=20?0:3.5;
+  msg+=`Livraison: ${ship}€%0ATotal: ${(sub+ship).toFixed(2)}€`;
+  window.location.href="https://wa.me/33786805047?text="+msg;
+}
+
+/* 💨 SOUFFLE AU CLIC */
+document.addEventListener("click",e=>{
+  const puff=document.createElement("div");
+  puff.className="puff";
+  puff.style.left=(e.clientX-6)+"px";
+  puff.style.top=(e.clientY-6)+"px";
+  document.body.appendChild(puff);
+  setTimeout(()=>puff.remove(),800);
+});
+</script>
+
+</body>
+</html>
